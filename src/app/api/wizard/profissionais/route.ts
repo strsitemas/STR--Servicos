@@ -11,11 +11,11 @@ export async function GET(req: Request) {
     if (user.papel !== "CLIENTE" || !user.email_confirmado)
       return jsonError(403, "Cliente com contato confirmado necessário");
     const params = new URL(req.url).searchParams;
-    const id = params.get("id"), cursor = params.get("cursor");
-    if (params.getAll("id").length > 1 || params.getAll("cursor").length > 1 ||
+    const id = params.get("id"), cursor = params.get("cursor"), servico = params.get("servico");
+    if (params.getAll("servico").length > 1 || (servico !== null && !uuid.test(servico)) || params.getAll("id").length > 1 || params.getAll("cursor").length > 1 ||
         (id !== null && !uuid.test(id)) || (cursor !== null && !uuid.test(cursor)) || (id && cursor))
       return jsonError(400, "Identificador de profissional inválido");
-    const resultado = await profissionaisElegiveis(String(user.id), id, cursor);
+    const resultado = servico ? await profissionaisElegiveis(String(user.id), id, cursor, servico) : await profissionaisElegiveis(String(user.id), id, cursor);
     if (!resultado.permitido) return jsonError(403, "Complete e mantenha ativo seu cadastro de cliente");
     const headers = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
     if (id) {

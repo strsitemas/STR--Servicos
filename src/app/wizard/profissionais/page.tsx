@@ -11,6 +11,7 @@ export default function ProfissionaisPage() {
   const [msg, setMsg] = useState("");
   const [selecionado, setSelecionado] = useState<ProfissionalSelecionavel | null>(null);
   const [selecionando, setSelecionando] = useState(false);
+  const servico = useRef<string | null>(null);
   const listRequest = useRef<AbortController | null>(null);
   const selectionRequest = useRef<AbortController | null>(null);
   async function carregar(apos: string | null = null) {
@@ -18,7 +19,7 @@ export default function ProfissionaisPage() {
     const controller = new AbortController(); listRequest.current = controller;
     setEstado("carregando"); setMsg(""); setSelecionado(null);
     try {
-      const r = await fetch("/api/wizard/profissionais" + (apos ? "?cursor=" + encodeURIComponent(apos) : ""),
+      const r = await fetch("/api/wizard/profissionais?" + new URLSearchParams({...servico.current ? {servico:servico.current} : {}, ...apos ? {cursor:apos} : {}}).toString(),
         { cache: "no-store", signal: controller.signal });
       const j = await r.json();
       if (controller.signal.aborted) return;
@@ -31,6 +32,7 @@ export default function ProfissionaisPage() {
     }
   }
   useEffect(() => {
+    servico.current=new URL(window.location.href).searchParams.get("servico");
     void carregar();
     return () => { listRequest.current?.abort(); selectionRequest.current?.abort(); };
   }, []);
@@ -40,7 +42,7 @@ export default function ProfissionaisPage() {
     const controller = new AbortController(); selectionRequest.current = controller;
     setSelecionando(true); setSelecionado(null); setMsg("");
     try {
-      const r = await fetch("/api/wizard/profissionais?id=" + encodeURIComponent(id), { cache: "no-store", signal: controller.signal });
+      const r = await fetch("/api/wizard/profissionais?" + new URLSearchParams({id,...servico.current ? {servico:servico.current} : {}}).toString(), { cache: "no-store", signal: controller.signal });
       const j = await r.json();
       if (controller.signal.aborted) return;
       if (!r.ok) {
@@ -56,8 +58,8 @@ export default function ProfissionaisPage() {
   }
   return <main className="mx-auto max-w-3xl space-y-5 p-8">
     <h1 className="text-2xl font-bold">Escolher profissional</h1>
-    <p>Conheça os profissionais aprovados pela STR. A disponibilidade por data e a solicitação do serviço serão verificadas na próxima etapa.</p>
-    <nav className="flex gap-5"><Link href="/wizard/conta">Minha conta e cadastro</Link><Link href="/wizard/entrar">Entrar</Link></nav>
+    <p>Conheça os profissionais aprovados pela STR. Quando você escolhe um serviço, a lista mostra somente profissionais vinculados a ele. A disponibilidade por data e a solicitação do serviço ainda não estão disponíveis.</p>
+    <nav className="flex gap-5"><Link href="/contratar">Voltar à escolha do serviço</Link><Link href="/wizard/conta">Minha conta e cadastro</Link><Link href="/wizard/entrar">Entrar</Link></nav>
     <p role="status">{estado === "carregando" ? "Consultando profissionais..." : msg}</p>
     {estado === "erro" && <button className="rounded border p-3" onClick={() => void carregar()}>Tentar novamente</button>}
     {estado === "pronto" && profissionais.length === 0 && <p>Nenhum profissional elegível encontrado.</p>}

@@ -7,7 +7,7 @@ export type ProfissionalSelecionavel = {
 
 // Cliente, triagem e contato são conferidos na mesma fotografia do banco.
 // O ID publicado é o perfil de profissional, nunca o ID de conta/candidatura.
-export async function profissionaisElegiveis(contaId: string, id: string | null, cursor: string | null) {
+export async function profissionaisElegiveis(contaId: string, id: string | null, cursor: string | null, servico: string | null = null) {
   const sql = bancoWizard();
   if (!sql) throw new Error("Consulta indisponível");
   const rows = await sql`
@@ -26,6 +26,11 @@ export async function profissionaisElegiveis(contaId: string, id: string | null,
         AND c.papel = 'PROFISSIONAL' AND c.email_confirmado = TRUE AND ca.status = 'APROVADO'
         AND (${id}::uuid IS NULL OR p.id = ${id}::uuid)
         AND (${cursor}::uuid IS NULL OR p.id > ${cursor}::uuid)
+        AND (${servico}::uuid IS NULL OR EXISTS (
+          SELECT 1 FROM str_servicos.profissional_servicos ps
+          JOIN str_servicos.servicos s ON s.id = ps.servico_id AND s.ativo = TRUE
+          WHERE ps.profissional_id = p.id AND s.id = ${servico}::uuid
+        ))
       ORDER BY p.id LIMIT 21
     )
     SELECT EXISTS (SELECT 1 FROM cliente) AS permitido,

@@ -1,0 +1,9 @@
+"use client";
+import {useEffect,useState} from "react";
+type Servico={id:string;nome:string;selecionado:boolean};
+export default function MeusServicos(){
+ const [servicos,setServicos]=useState<Servico[]>([]),[msg,setMsg]=useState('Consultando serviços...'),[busy,setBusy]=useState(false);
+ useEffect(()=>{const c=new AbortController();void fetch('/api/wizard/meus-servicos',{cache:'no-store',signal:c.signal}).then(async r=>{const j=await r.json();if(c.signal.aborted)return;if(!r.ok){setMsg(j.erro||'Consulta indisponível.');return;}setServicos(j.servicos);setMsg(j.servicos.length?'':'Nenhum serviço publicado no momento.');}).catch(()=>{if(!c.signal.aborted)setMsg('Consulta indisponível.');});return()=>c.abort();},[]);
+ async function escolher(s:Servico){if(busy)return;setBusy(true);setMsg('');try{const r=await fetch('/api/wizard/meus-servicos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({servico_id:s.id,selecionado:!s.selecionado}),signal:AbortSignal.timeout(15000)});const j=await r.json();if(!r.ok)throw new Error(j.erro||'Não foi possível salvar.');setServicos(old=>old.map(x=>x.id===s.id?{...x,selecionado:!s.selecionado}:x));setMsg('Serviços atualizados. A exibição depende da aprovação da STR e do contato confirmado.');}catch(e){setMsg(e instanceof Error?e.message:'Não foi possível conectar.');}finally{setBusy(false);}}
+ return <section aria-label="Serviços que ofereço" className="mt-5 space-y-3"><h3 className="font-bold">Serviços que ofereço</h3><p>Selecione as categorias em que deseja atuar. Isso não aprova automaticamente sua candidatura.</p>{servicos.map(s=><label key={s.id} className="block"><input type="checkbox" checked={s.selecionado} disabled={busy} onChange={()=>void escolher(s)}/>{' '+s.nome}</label>)}<p aria-live="polite">{msg}</p></section>;
+}
