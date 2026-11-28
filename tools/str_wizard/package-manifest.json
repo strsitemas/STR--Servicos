@@ -7,7 +7,7 @@
     "tools/str_wizard/__init__.py": "dd58df03f2f6ff233371665220839f22bdd51752301aba33e1c49323ad929ea7",
     "tools/str_wizard/core.py": "60db354dc37ef0750dc31dc9ede03f45d15890c2ccdcd3e3f99c6574e30f7745",
     "tools/str_wizard/hml_db.cjs": "ef80ef96cb3902be118fb92b4a0746797f7296b2f045fa8d6c529bccaf4a35d9",
-    "tools/str_wizard/run.py": "075fc93df5c2b128ed68b434a7e386f744682b1d124446a805c0c3cfe8a92183",
+    "tools/str_wizard/run.py": "224501c58620773f21728740ca4dfc5b9f2dc221809bb93ba8a9d866d1edb224",
     "tools/str_wizard/tests/test_core.py": "9197f5a06dcf38c5cf27cf85875af17ade001b17256eae0219d21ef8265baaf8",
     "tools/str_wizard/tests/test_wc34.py": "35ff89d0608007f6884adf8c66d8cf78161f351080fc4817bae8d5d559ccd437",
     "tools/str_wizard/tests/test_wc35.py": "189415d6231c36e26dcc04d80c65f9544a5e5e9c888ed5e08868645f40c07de2",
@@ -32,7 +32,10 @@
     "tools/str_wizard/wc35-previous-ui-files.json": "fd4f44c1d74c621a81c2b21d0fb08140263a58535d553f5f0969f99c61a01a89",
     "tools/str_wizard/wc35-sql.json": "ff21b63a7f7b6179748e8a1096eebfe566c8d66d5d6f334c73ea93c9c71bc8e0",
     "tools/str_wizard/wc35.py": "d4d5fee882c7edeee83640bb25cc494a7643823767ef7f560074d7b35de4a2c0",
-    "tools/str_wizard/wc35_hml.py": "8dccfbb69b0bcf4ef6cd1c54c5aa511bbe43a07c320798c708bb0ad15a90ab8c"
+    "tools/str_wizard/wc35_hml.py": "8dccfbb69b0bcf4ef6cd1c54c5aa511bbe43a07c320798c708bb0ad15a90ab8c",
+    "tools/str_wizard/wc36-files.json": "56c25d0cd4d64e1a677b6ec76ac600dc28a4dba2bdb94ad595f63197c8b7695a",
+    "tools/str_wizard/wc36.py": "1cbe92c5826e7b55894ef719108c988cc17eab215c0eb33ef38c6d032bcdfff2",
+    "tools/str_wizard/wc36_hml.py": "4529e21d87439dff01de286ea163f147fc61a9f6bf0fb6a54a6e6bd57a7d959d"
   },
   "modules": [
     "wc29",
@@ -41,7 +44,8 @@
     "wc32",
     "wc33",
     "wc34",
-    "wc35"
+    "wc35",
+    "wc36"
   ],
   "version": "1.1.2"
 }
