@@ -1,0 +1,14 @@
+{
+  "src/components/wizard/botao-sair.tsx": {
+    "old": null,
+    "text": "\"use client\";\nimport {useRef,useState} from 'react';\nexport default function BotaoSair({admin=false,disabled=false}:{admin?:boolean;disabled?:boolean}){\n const lock=useRef(false);const [ocupado,setOcupado]=useState(false),[erro,setErro]=useState('');\n async function sair(){\n  if(lock.current||disabled)return;lock.current=true;setOcupado(true);setErro('');\n  try{const r=await fetch('/api/wizard/sair',{method:'POST',credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000)});\n   if(!r.ok)throw Error('Logout recusado');\n   window.location.replace(admin?'/wizard/entrar?next=/str':'/wizard/entrar');\n  }catch{setErro('Não foi possível confirmar o encerramento da sessão. Tente novamente.');lock.current=false;setOcupado(false);}\n }\n return <div className=\"my-3 flex flex-wrap items-center justify-end gap-2\"><button type=\"button\" disabled={disabled||ocupado} onClick={()=>void sair()} className=\"rounded-lg border border-slate-400 bg-white px-4 py-2 font-semibold text-slate-900 disabled:opacity-50\">{ocupado?'Saindo…':'Sair'}</button>{erro&&<p role=\"alert\" className=\"text-sm text-red-700\">{erro}</p>}</div>;\n}\n"
+  },
+  "tests/e2e/wc38-logout.spec.ts": {
+    "old": null,
+    "text": "import {test,expect} from '@playwright/test';\nfor(const admin of [false,true])test(`WC38 logout ${admin?'admin':'candidato'}: falha e sucesso`,async({page})=>{\n let calls=0;\n await page.route('**/api/wizard/str**',r=>r.fulfill({json:{candidaturas:[],proximo:null}}));\n await page.route('**/api/wizard/dossie**',r=>r.fulfill({json:{dossie:{revisao:1,etapa:'RASCUNHO',dados:{},anexos:[],historico:[]}}}));\n await page.route('**/api/wizard/sair',r=>{expect(r.request().method()).toBe('POST');calls++;return r.fulfill({status:calls===1?503:200,json:{}});});\n await page.goto(admin?'/str':'/wizard/documentos');\n const sair=page.getByRole('button',{name:'Sair',exact:true});await expect(sair).toBeVisible();await sair.click();await expect(page.getByRole('alert').filter({hasText:'Não foi possível confirmar o encerramento'})).toBeVisible();expect(calls).toBe(1);await sair.click();await expect(page).toHaveURL(admin?/\\/wizard\\/entrar\\?next=\\/str$/:/\\/wizard\\/entrar$/);expect(calls).toBe(2);\n});\n"
+  },
+  "playwright.wc38.config.ts": {
+    "old": null,
+    "text": "import {defineConfig} from '@playwright/test';\nimport base from './playwright.config';\nexport default defineConfig({...base,testMatch:'**/wc38-logout.spec.ts'});\n"
+  }
+}

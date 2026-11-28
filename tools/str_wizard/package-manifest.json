@@ -7,7 +7,7 @@
     "tools/str_wizard/__init__.py": "dd58df03f2f6ff233371665220839f22bdd51752301aba33e1c49323ad929ea7",
     "tools/str_wizard/core.py": "60db354dc37ef0750dc31dc9ede03f45d15890c2ccdcd3e3f99c6574e30f7745",
     "tools/str_wizard/hml_db.cjs": "ef80ef96cb3902be118fb92b4a0746797f7296b2f045fa8d6c529bccaf4a35d9",
-    "tools/str_wizard/run.py": "b756239fe05e16a9d37b3091eec07fd6aa573da4155503ab12fca661eb5791e6",
+    "tools/str_wizard/run.py": "ca2fc4671b50246158499faf364fc302ed294d4072193271203f74f3e9a8c32f",
     "tools/str_wizard/tests/test_core.py": "9197f5a06dcf38c5cf27cf85875af17ade001b17256eae0219d21ef8265baaf8",
     "tools/str_wizard/tests/test_wc34.py": "35ff89d0608007f6884adf8c66d8cf78161f351080fc4817bae8d5d559ccd437",
     "tools/str_wizard/tests/test_wc35.py": "189415d6231c36e26dcc04d80c65f9544a5e5e9c888ed5e08868645f40c07de2",
@@ -38,7 +38,10 @@
     "tools/str_wizard/wc36_hml.py": "4529e21d87439dff01de286ea163f147fc61a9f6bf0fb6a54a6e6bd57a7d959d",
     "tools/str_wizard/wc37-files.json": "ac6cc3a60c38d4fc235853577c5e1e571a548c1406e988e36595f58f2e501399",
     "tools/str_wizard/wc37.py": "7cdbc5f117fc579b1f5310cc4fa46b7c35e7b89914ee88d9217bce6838e6bdee",
-    "tools/str_wizard/wc37_hml.py": "acf1834aa9fe64011da9fca8152254580073fb7f7d698071663573f90fdccc85"
+    "tools/str_wizard/wc37_hml.py": "acf1834aa9fe64011da9fca8152254580073fb7f7d698071663573f90fdccc85",
+    "tools/str_wizard/wc38.py": "38c0c0e9fec4fcf7e434cf1218889f3265fc1dbe94ee4a381afeb9650f20743f",
+    "tools/str_wizard/wc38_hml.py": "62eec15301538ee34e39979ade8521760f1d14294ac49ab49effd4c2e8b118fe",
+    "tools/str_wizard/wc38-files.json": "ec50e3918d2b5e38a6d230a88550c8076df230b91377fdc1d05461313bf6e035"
   },
   "modules": [
     "wc29",

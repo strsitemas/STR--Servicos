@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from 'react';
+import BotaoSair from "@/components/wizard/botao-sair";
 import Link from 'next/link';
 type Anexo={tipo:string;verificacao:string;motivo:string|null;tamanho:number};
 type Dossie={revisao:number;etapa:string;dados:Record<string,string|boolean>|null;mensagem:string|null;anexos:Anexo[];historico:{acao:string;criado_em:string;detalhe:string|null}[]};
@@ -17,7 +18,7 @@ export default function Documentos(){
  }
  function campo(key:string,value:string|boolean){setDados(s=>({...s,[key]:value}));setDirty(true);}
  return <main className="mx-auto max-w-4xl px-5 py-10"><Link className="text-sm text-emerald-800 underline" href="/wizard/conta">← Minha conta</Link>
- <header className="my-6 rounded-3xl bg-emerald-950 p-7 text-white"><p className="text-sm uppercase tracking-widest text-emerald-200">Quero prestar serviços</p><h1 className="mt-2 text-3xl font-bold">Meu cadastro profissional</h1><p className="mt-3">Preencha sua ficha, anexe os documentos e envie para avaliação.</p></header>
+ {d&&<BotaoSair disabled={busy}/>}<header className="my-6 rounded-3xl bg-emerald-950 p-7 text-white"><p className="text-sm uppercase tracking-widest text-emerald-200">Quero prestar serviços</p><h1 className="mt-2 text-3xl font-bold">Meu cadastro profissional</h1><p className="mt-3">Preencha sua ficha, anexe os documentos e envie para avaliação.</p></header>
  <p role="status" className="my-4 whitespace-pre-line rounded-lg bg-amber-50 p-3">{msg||d&&SITUACOES[d.etapa]}</p>
  {d&&<><section className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5"><h2 className="font-semibold">Seus dados são privados</h2><p className="mt-2 text-sm">Ficha, endereço, foto e documentos são acessíveis somente por você e pela administração autorizada da STR para avaliar a candidatura. Não aparecem no catálogo de serviços. Não envie senhas, dados bancários nem documentos de terceiros. O envio não confirma autenticidade nem garante aprovação.</p><p className="mt-2 text-sm">A certidão será examinada individualmente; um registro não gera recusa automática. Você pode pedir esclarecimentos ou exclusão dos anexos à STR. Enquanto estiver em rascunho ou correção, também poderá removê-los abaixo.</p></section>
  {d.mensagem&&<aside className="mb-5 rounded-xl border border-amber-300 p-5"><h2 className="font-semibold">Retorno da STR</h2><p className="whitespace-pre-line">{d.mensagem}</p></aside>}
