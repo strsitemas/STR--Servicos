@@ -65,7 +65,7 @@ export default function ProfissionaisPage() {
     {estado === "pronto" && profissionais.length === 0 && <p>Nenhum profissional elegível encontrado.</p>}
     <ul className="space-y-4">{profissionais.map(p => <li key={p.id} className="rounded border p-4">
       <h2 className="font-bold">{p.nome}</h2><p>{p.cidade} — {p.uf}</p><p>{p.especialidade}</p>
-      {p.apresentacao && <p>{p.apresentacao}</p>}
+      {p.apresentacao && <details className="mt-3 rounded-lg bg-emerald-50 p-3"><summary className="cursor-pointer font-semibold text-emerald-950">Experiência e apresentação</summary><p className="mt-3 whitespace-pre-line">{p.apresentacao}</p><p className="mt-3 text-sm text-slate-600">Informações declaradas pelo profissional.</p></details>}
       <button disabled={selecionando || estado === "carregando"} className="mt-3 rounded border p-3" onClick={() => void selecionar(p.id)} aria-pressed={selecionado?.id === p.id}>Selecionar {p.nome}</button>
     </li>)}</ul>
     {cursor && estado === "pronto" && <button className="rounded border p-3" onClick={() => void carregar(cursor)}>Carregar mais profissionais</button>}

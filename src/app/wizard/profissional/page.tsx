@@ -14,7 +14,7 @@ export default function CadastroProfissional() {
       const resp = await fetch("/api/wizard/cadastrar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, papel: "PROFISSIONAL" }) });
       const data = await resp.json();
       if(resp.ok){setCriado(true);setDestino(destinoSeguro(window.location.search));}
-      setMsg(resp.ok ? "Candidatura registrada. Entre com seu e-mail e senha para confirmar seu contato e acompanhar a análise da STR." : data.erro || "Erro");
+      setMsg(resp.ok ? "Conta criada. Entre para completar a ficha, escolher seus serviços, anexar os documentos e enviar para análise da STR." : data.erro || "Erro");
     } catch { setMsg("Serviço indisponível"); }
     finally {setOcupado(false);}
   }
