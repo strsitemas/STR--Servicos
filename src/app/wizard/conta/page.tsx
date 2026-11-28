@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import PerfilConta from "@/components/wizard/perfil-conta";
 type Conta = { nome: string; papel: string; email_confirmado: boolean };
 export default function MinhaConta() {
   const [conta, setConta] = useState<Conta | null>(null);
@@ -20,5 +21,5 @@ export default function MinhaConta() {
     finally { setEnviando(false); }
   }
   async function sair() { await fetch("/api/wizard/sair", { method: "POST" }); window.location.assign("/wizard/entrar"); }
-  return <main className="mx-auto max-w-2xl p-8"><h1 className="text-2xl font-bold">Minha conta</h1>{conta ? <><p>Olá, {conta.nome}. Perfil: {conta.papel}.</p><p>Contato confirmado: {conta.email_confirmado ? "sim" : "não"}.</p><p role="status">{msg}</p>{!conta.email_confirmado && <button disabled={enviando} className="mt-4 rounded border p-3" onClick={confirmar}>{enviando ? "Aguarde..." : "Enviar confirmação de e-mail"}</button>}<p>O acesso a profissionais depende da confirmação do contato.</p><button className="mt-4 rounded border p-3" onClick={sair}>Sair</button></> : <p role="status">{msg}</p>}</main>;
+  return <main className="mx-auto max-w-2xl p-8"><h1 className="text-2xl font-bold">Minha conta</h1>{conta ? <><p>Olá, {conta.nome}. Perfil: {conta.papel}.</p><p>Contato confirmado: {conta.email_confirmado ? "sim" : "não"}.</p><p role="status">{msg}</p>{!conta.email_confirmado && <button disabled={enviando} className="mt-4 rounded border p-3" onClick={confirmar}>{enviando ? "Aguarde..." : "Enviar confirmação de e-mail"}</button>}<PerfilConta papel={conta.papel} confirmado={conta.email_confirmado} /><p>O acesso a profissionais depende da confirmação do contato.</p><button className="mt-4 rounded border p-3" onClick={sair}>Sair</button></> : <p role="status">{msg}</p>}</main>;
 }

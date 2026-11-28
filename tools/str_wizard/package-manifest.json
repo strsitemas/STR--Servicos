@@ -1,0 +1,12 @@
+{
+  "files": {
+    "docs/wizard-commander/CORE-1.0.md": "21225f5a8b8abec2fbc4242eb2f9f81665643c8bf2d022e6728f42f516f06ef5",
+    "tools/str_wizard/__init__.py": "dd58df03f2f6ff233371665220839f22bdd51752301aba33e1c49323ad929ea7",
+    "tools/str_wizard/core.py": "ae88b489ffebef066645568a34af7fd50c374287f8f40bc3ea4e496384505bc9",
+    "tools/str_wizard/run.py": "473a6614981b10105ca1f3b6f5b5230bbdf6fd1e1031f3f3fd32633ddfef7ba1",
+    "tools/str_wizard/tests/test_core.py": "05f5ae09af20dee8d020adac2128aac589ba4d1008378dbebaca7450a2c89c01",
+    "tools/str_wizard/wc29-files.json": "7c2f360ba4d7c1097147d9312118ce4e414f587117d05b1893817efd072f79e5",
+    "tools/str_wizard/wc29.py": "ecbbb28085e7a057fa3259eb34ba4f5d4c312fa885d26690f3667f3d266b6989"
+  },
+  "version": "1.0.0"
+}
