@@ -44,3 +44,10 @@ next-env.d.ts
 # STR UI - artefatos de testes
 /playwright-report/
 /test-results/
+.env
+.env.*
+**/.env
+**/.env.*
+*.key
+.neon/
+!.vercelignore
