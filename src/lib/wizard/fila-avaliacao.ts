@@ -1,3 +1,4 @@
+export class ErroAvaliacao extends Error {constructor(message:string,public leituraAtualizada=false){super(message);}}
 export type AcaoAvaliacao={acao:string;tipo?:string;nota:string};
 export type EstadoFila={ativa:string|null;acaoAtiva:string|null;acoes:Record<string,string>;pendentes:string[];bloqueada:boolean};
 export const chaveAcao=(a:AcaoAvaliacao)=>a.tipo||'DECISAO';
@@ -16,7 +17,7 @@ export class FilaAvaliacao {
  private async processar(){
   while(this.fila.length&&!this.cancelada){
    this.ativa=this.fila.shift()!;this.publicar();
-   try{await this.executar(this.ativa);}catch(e){this.fila=[];this.bloqueada=true;if(!this.cancelada)this.falhou(e);break;}finally{this.ativa=null;if(!this.cancelada)this.publicar();}
+   try{await this.executar(this.ativa);}catch(e){this.fila=[];this.bloqueada=!(e instanceof ErroAvaliacao&&e.leituraAtualizada);if(!this.cancelada)this.falhou(e);break;}finally{this.ativa=null;if(!this.cancelada)this.publicar();}
   }
  }
  reiniciar(){if(this.ativa||this.fila.length)return false;this.bloqueada=false;this.cancelada=false;this.publicar();return true;}
