@@ -1,0 +1,148 @@
+{
+  "version": "WC34-catalogo-2026-11-28",
+  "researched_at": "2026-11-28",
+  "metric_note": "Prioridade comercial fundamentada em fontes distintas; não é ranking estatístico dos oito serviços. Sem preços ou cobertura presumidos.",
+  "services": [
+    {
+      "codigo": "limpeza-residencial",
+      "nome": "Limpeza residencial",
+      "aliases": [
+        "Diarista",
+        "Faxineira",
+        "Faxina residencial",
+        "Limpeza padrão",
+        "Limpeza comum",
+        "Faxina simples"
+      ],
+      "descricao": "Limpeza de manutenção de casas e apartamentos: pisos, banheiros, cozinha e superfícies acessíveis. Escopo e materiais devem ser combinados com o profissional.",
+      "prioridade": "principal",
+      "evidencia": "Evidência de demanda por diaristas; Parafuzo apresenta limpeza padrão como mais pedida."
+    },
+    {
+      "codigo": "faxina-completa",
+      "nome": "Faxina completa",
+      "aliases": [
+        "Faxina pesada",
+        "Limpeza pesada",
+        "Limpeza aprofundada"
+      ],
+      "descricao": "Limpeza detalhada de ambientes residenciais, com atenção à sujeira acumulada em áreas acessíveis. Não inclui remoção de entulho ou limpeza em altura.",
+      "prioridade": "principal",
+      "evidencia": "Modalidade ofertada por plataformas; sem volume público comparável por subtipo."
+    },
+    {
+      "codigo": "passadoria",
+      "nome": "Passadoria",
+      "aliases": [
+        "Passadeira",
+        "Passar roupas",
+        "Passadoria de roupas",
+        "Passar roupa"
+      ],
+      "descricao": "Passar e organizar roupas no domicílio, respeitando as orientações de cada tecido. Quantidade de peças, equipamentos e duração devem ser combinados.",
+      "prioridade": "complementar",
+      "evidencia": "Categoria ofertada por Parafuzo e Mary Help; sem ranking público validado."
+    },
+    {
+      "codigo": "organizacao-domestica",
+      "nome": "Organização doméstica",
+      "aliases": [
+        "Organização",
+        "Personal organizer",
+        "Organização residencial",
+        "Organização de ambientes"
+      ],
+      "descricao": "Organização de armários e ambientes da casa, conforme as necessidades e a participação do cliente. Descarte e doações somente com autorização.",
+      "prioridade": "complementar",
+      "evidencia": "Personal organizer consta no catálogo Mary Help; sem ranking público validado."
+    },
+    {
+      "codigo": "limpeza-pre-mudanca",
+      "nome": "Limpeza pré-mudança",
+      "aliases": [
+        "Limpeza pré mudança",
+        "Limpeza premudança",
+        "Limpeza antes da mudança",
+        "Limpeza de imóvel vazio"
+      ],
+      "descricao": "Limpeza de imóvel vazio antes da mudança, incluindo pisos, banheiros, cozinha e superfícies acessíveis. Não inclui transporte de móveis ou mudança.",
+      "prioridade": "complementar",
+      "evidencia": "Modalidade ofertada por Parafuzo e listagens regionais; demanda local não quantificada."
+    },
+    {
+      "codigo": "limpeza-pos-obra",
+      "nome": "Limpeza pós-obra",
+      "aliases": [
+        "Limpeza pós obra",
+        "Limpeza posobra",
+        "Limpeza após reforma",
+        "Limpeza pós-reforma"
+      ],
+      "descricao": "Limpeza de poeira e resíduos leves em imóvel após obra ou reforma concluída. Necessidades de produtos e equipamentos específicos devem ser avaliadas; não inclui retirada de entulho.",
+      "prioridade": "especializado",
+      "evidencia": "Modalidade ofertada por Parafuzo; a pesquisa não comprova posição em ranking local."
+    },
+    {
+      "codigo": "lavagem-de-roupas",
+      "nome": "Lavagem de roupas",
+      "aliases": [
+        "Lavadeira",
+        "Lavagem de roupas em domicílio",
+        "Lavar roupas",
+        "Lavanderia em domicílio"
+      ],
+      "descricao": "Lavagem e organização de roupas no domicílio, conforme as instruções das peças e os equipamentos disponíveis. Não inclui lavagem a seco ou transporte de roupas.",
+      "prioridade": "ampliacao",
+      "evidencia": "Lavadeira consta no catálogo Mary Help; buscas por lavanderia não equivalem a serviço no domicílio."
+    },
+    {
+      "codigo": "preparo-de-refeicoes",
+      "nome": "Preparo de refeições",
+      "aliases": [
+        "Cozinheira",
+        "Cozinheira em domicílio",
+        "Cozinheira trivial",
+        "Cozinha do dia a dia",
+        "Cozinha domiciliar"
+      ],
+      "descricao": "Preparo de refeições do dia a dia na casa do cliente, com cardápio, ingredientes e porções combinados previamente. Não inclui prescrição de dietas.",
+      "prioridade": "ampliacao",
+      "evidencia": "Cozinheira consta no catálogo Mary Help; sem volume público comparável validado."
+    }
+  ],
+  "sources": [
+    {
+      "id": "getninjas-3t26",
+      "url": "https://drive.google.com/file/d/1mkKNTa3nq1mud1LvL2EOwdKWU9PZjx_2/view",
+      "period": "2026-T3",
+      "kind": "pedidos internos de uma plataforma"
+    },
+    {
+      "id": "getninjas-1t25-release",
+      "url": "https://jornaldobras.com.br/noticia/69690/diaristas-estao-entre-os-servicos-mais-solicitados-no-app-getninjas",
+      "period": "2025-T1",
+      "kind": "comunicado atribuído ao GetNinjas, publicado em 20/05/2025"
+    },
+    {
+      "id": "loqal-diarista",
+      "url": "https://loqal.com.br/servicos/diarista",
+      "period": "consulta em 2026-11-28; série com referência out/2026",
+      "kind": "estimativa privada de buscas; metodologia de origem não auditada pela STR"
+    },
+    {
+      "id": "parafuzo",
+      "url": "https://parafuzo.com/servicos/",
+      "kind": "catálogo comercial; não comprova ranking de todas as categorias"
+    },
+    {
+      "id": "maryhelp",
+      "url": "https://www.maryhelp.com.br/servico/cozinheira",
+      "kind": "catálogo comercial; não comprova volume de busca"
+    },
+    {
+      "id": "google-trends",
+      "url": "https://support.google.com/trends/answer/4355212?hl=pt-br",
+      "kind": "definição de interesse relativo por região"
+    }
+  ]
+}

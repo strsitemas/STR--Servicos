@@ -9,12 +9,13 @@ from str_wizard.wc30 import run as run_wc30
 from str_wizard.wc31 import run as run_wc31
 from str_wizard.wc32 import run as run_wc32
 from str_wizard.wc33 import run as run_wc33
+from str_wizard.wc34 import run as run_wc34
 
 def main():
-    parser=argparse.ArgumentParser(description='STR Wizard Core 1.1.1 — módulos locais e HML')
-    parser.add_argument('module',choices=['wc29','wc30','wc31','wc32','wc33'])
+    parser=argparse.ArgumentParser(description='STR Wizard Core 1.1.2 — módulos locais e HML')
+    parser.add_argument('module',choices=['wc29','wc30','wc31','wc32','wc33','wc34'])
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[2]
     logs=Path.home()/'Projetos/str-servicos-logs/wizard-commander'
-    return {'wc29':run_wc29,'wc30':run_wc30,'wc31':run_wc31,'wc32':run_wc32,'wc33':run_wc33}[args.module](root,logs)
+    return {'wc29':run_wc29,'wc30':run_wc30,'wc31':run_wc31,'wc32':run_wc32,'wc33':run_wc33,'wc34':run_wc34}[args.module](root,logs)
 if __name__=='__main__':sys.exit(main())

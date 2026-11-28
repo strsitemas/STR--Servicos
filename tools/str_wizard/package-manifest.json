@@ -3,11 +3,13 @@
     "docs/wizard-commander/CORE-1.0.md": "21225f5a8b8abec2fbc4242eb2f9f81665643c8bf2d022e6728f42f516f06ef5",
     "docs/wizard-commander/CORE-1.1-HML.md": "e52855f5bfa1025b1d2ae858c37759ce6de332f3980559315fb8d6549b4d3447",
     "docs/wizard-commander/CORE-1.1.2-IMAGENS.md": "5600d99754d6f3a501935992c6b1de72804ac49b924eb8b7fede517e8a106707",
+    "docs/wizard-commander/PESQUISA-SERVICOS-2026-11-28.md": "3a58b0433c4ad3ea86b07c71edf8c9989968c2585facf069e306769b5a80aa18",
     "tools/str_wizard/__init__.py": "dd58df03f2f6ff233371665220839f22bdd51752301aba33e1c49323ad929ea7",
     "tools/str_wizard/core.py": "60db354dc37ef0750dc31dc9ede03f45d15890c2ccdcd3e3f99c6574e30f7745",
     "tools/str_wizard/hml_db.cjs": "ef80ef96cb3902be118fb92b4a0746797f7296b2f045fa8d6c529bccaf4a35d9",
-    "tools/str_wizard/run.py": "1a662d50e2a778b853c686d75d95c9eaa1513b5258cc2b5c5949b623179a5455",
+    "tools/str_wizard/run.py": "2c0f5b0536d60786921f37e582678881cfc81f9d4c2c10829dd13b7619f066c5",
     "tools/str_wizard/tests/test_core.py": "9197f5a06dcf38c5cf27cf85875af17ade001b17256eae0219d21ef8265baaf8",
+    "tools/str_wizard/tests/test_wc34.py": "35ff89d0608007f6884adf8c66d8cf78161f351080fc4817bae8d5d559ccd437",
     "tools/str_wizard/wc29-files.json": "7c2f360ba4d7c1097147d9312118ce4e414f587117d05b1893817efd072f79e5",
     "tools/str_wizard/wc29.py": "2571b055d1b0613cebdfae01dad93660dc040d0df5c1a4ff615b3ad3beeceed4",
     "tools/str_wizard/wc30-sql.json": "a84fe25e85a70a2e352583de2c50d8d1d1033479988b58ac40809a35a5720f9c",
@@ -22,14 +24,17 @@
     "tools/str_wizard/wc33-assets.json": "1d888a59ccc30d43f5773b9aaeaa9dff977fe545ed7f118f87378320dac4648f",
     "tools/str_wizard/wc33-files.json": "8e90a232d76598feabf2b59e10482f4ace58a9c3b1bdba5d31670f2986614bba",
     "tools/str_wizard/wc33.py": "35a9b15b84d996776a7f007c843b07323ef20ff459f143979db368cd0055fee3",
-    "tools/str_wizard/wc33_hml.py": "4ec45005002d47e41bc9f5d4acd5cc1b69c0cd5ce57ec0d06307e96e5635f1cd"
+    "tools/str_wizard/wc33_hml.py": "4ec45005002d47e41bc9f5d4acd5cc1b69c0cd5ce57ec0d06307e96e5635f1cd",
+    "tools/str_wizard/wc34-catalogo.json": "8cfb522df16ce634c1b489112ca157773bb5711192d591a9a8151428b836b2f6",
+    "tools/str_wizard/wc34.py": "089187242fb8f6a9e29da13abb8eaf70a7c7c283b1b1fdf424f8f2da15149760"
   },
   "modules": [
     "wc29",
     "wc30",
     "wc31",
     "wc32",
-    "wc33"
+    "wc33",
+    "wc34"
   ],
   "version": "1.1.2"
 }
