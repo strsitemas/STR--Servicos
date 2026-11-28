@@ -1,0 +1,18 @@
+{
+  "sha256": "938a81c8246ccc082b3d7196141e2b5a33c83879ea879ac77f447f2d0743ff4d",
+  "path": "db/migrations/20261128_wc_005_vinculos_perfis.sql",
+  "statements": [
+    "ALTER TABLE str_servicos.clientes ADD COLUMN conta_id UUID\n  REFERENCES str_servicos.contas(id) ON DELETE RESTRICT;",
+    "CREATE UNIQUE INDEX clientes_conta_id_unico ON str_servicos.clientes(conta_id);",
+    "ALTER TABLE str_servicos.profissionais ADD COLUMN conta_id UUID\n  REFERENCES str_servicos.contas(id) ON DELETE RESTRICT;",
+    "CREATE UNIQUE INDEX profissionais_conta_id_unico ON str_servicos.profissionais(conta_id);",
+    "CREATE FUNCTION str_servicos.validar_vinculo_perfil() RETURNS trigger\nLANGUAGE plpgsql AS $$\nDECLARE papel_conta text;\nBEGIN\n  IF TG_OP = 'UPDATE' AND OLD.conta_id IS NOT NULL\n     AND OLD.conta_id IS DISTINCT FROM NEW.conta_id THEN\n    RAISE EXCEPTION 'Vinculo de conta imutavel' USING ERRCODE = '23514';\n  END IF;\n  IF NEW.conta_id IS NULL THEN RETURN NEW; END IF;\n  SELECT papel INTO papel_conta FROM str_servicos.contas\n    WHERE id = NEW.conta_id FOR SHARE;\n  IF papel_conta IS NULL OR\n     (TG_TABLE_NAME = 'clientes' AND papel_conta <> 'CLIENTE') OR\n     (TG_TABLE_NAME = 'profissionais' AND papel_conta <> 'PROFISSIONAL') THEN\n    RAISE EXCEPTION 'Papel incompativel com perfil' USING ERRCODE = '23514';\n  END IF;\n  RETURN NEW;\nEND $$;",
+    "CREATE TRIGGER clientes_validar_conta BEFORE INSERT OR UPDATE OF conta_id\n ON str_servicos.clientes FOR EACH ROW EXECUTE FUNCTION str_servicos.validar_vinculo_perfil();",
+    "CREATE TRIGGER profissionais_validar_conta BEFORE INSERT OR UPDATE OF conta_id\n ON str_servicos.profissionais FOR EACH ROW EXECUTE FUNCTION str_servicos.validar_vinculo_perfil();",
+    "CREATE FUNCTION str_servicos.proteger_papel_vinculado() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n IF NEW.papel IS DISTINCT FROM OLD.papel AND (\n   EXISTS(SELECT 1 FROM str_servicos.clientes WHERE conta_id = OLD.id) OR\n   EXISTS(SELECT 1 FROM str_servicos.profissionais WHERE conta_id = OLD.id)) THEN\n   RAISE EXCEPTION 'Conta vinculada nao pode trocar papel' USING ERRCODE = '23514';\n END IF;\n RETURN NEW;\nEND $$;",
+    "CREATE TRIGGER contas_proteger_papel BEFORE UPDATE OF papel ON str_servicos.contas\n FOR EACH ROW EXECUTE FUNCTION str_servicos.proteger_papel_vinculado();",
+    "CREATE FUNCTION str_servicos.sincronizar_status_profissional() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n IF TG_TABLE_NAME = 'candidaturas_profissionais' THEN\n   UPDATE str_servicos.profissionais SET\n     status_validacao = CASE NEW.status WHEN 'APROVADO' THEN 'APROVADO'\n       WHEN 'REJEITADO' THEN 'REPROVADO' WHEN 'SUSPENSO' THEN 'SUSPENSO' ELSE 'PENDENTE' END,\n     ativo = NEW.status = 'APROVADO' AND EXISTS (\n       SELECT 1 FROM str_servicos.contas WHERE id = NEW.conta_id AND email_confirmado),\n     atualizado_em = now()\n   WHERE conta_id = NEW.conta_id;\n ELSE\n   UPDATE str_servicos.profissionais p SET\n     ativo = NEW.email_confirmado AND p.status_validacao = 'APROVADO' AND EXISTS (\n       SELECT 1 FROM str_servicos.candidaturas_profissionais ca\n       WHERE ca.conta_id = NEW.id AND ca.status = 'APROVADO'),\n     atualizado_em = now()\n   WHERE p.conta_id = NEW.id;\n END IF;\n RETURN NEW;\nEND $$;",
+    "CREATE TRIGGER candidaturas_sincronizar_perfil AFTER UPDATE OF status\n ON str_servicos.candidaturas_profissionais FOR EACH ROW\n EXECUTE FUNCTION str_servicos.sincronizar_status_profissional();",
+    "CREATE TRIGGER contas_sincronizar_email AFTER UPDATE OF email_confirmado\n ON str_servicos.contas FOR EACH ROW\n EXECUTE FUNCTION str_servicos.sincronizar_status_profissional();"
+  ]
+}

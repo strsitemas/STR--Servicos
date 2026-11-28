@@ -6,7 +6,7 @@ import fcntl,hashlib,json,os,re,signal,subprocess,tempfile,time
 from dataclasses import dataclass
 from pathlib import Path
 
-VERSION='1.0.0'
+VERSION='1.1.1'
 RETRY=object()
 class Blocked(RuntimeError):pass
 class CommandError(Blocked):pass
@@ -74,9 +74,9 @@ class Result:
     timed_out:bool=False
 
 class Context:
-    def __init__(self,root,store,module,allowed=('read','verify','local','git_local'),secrets=()):
+    def __init__(self,root,store,module,allowed=('read','verify','local','git_local'),secrets=(),hml_authorizer=None):
         self.root=Path(root).resolve();self.store=Path(store);self.module=module
-        self.allowed=set(allowed);self.redactor=Redactor(secrets)
+        self.allowed=set(allowed);self.redactor=Redactor(secrets);self.hml_authorizer=hml_authorizer
         self.run_dir=self.store/'runs'/f'{module}-{time.time_ns()}'
         self.run_dir.mkdir(parents=True,mode=0o700)
         self.path=self.store/'state'/f'{module}.json'
@@ -94,10 +94,22 @@ class Context:
         tool=Path(args[0]).name
         # Barreiras adicionais; não constituem sandbox para adapters Python.
         if tool=='git' and any(x in args[1:] for x in ('push','pull','fetch')):raise Blocked('Operação remota Git fora do escopo local')
-        if tool in ('vercel','neon') and effect not in ('read','verify'):raise Blocked('Mutação remota não autorizada neste núcleo local')
-        if tool=='vercel' and any(x in args[1:] for x in ('deploy','redeploy','promote','remove','rm')):raise Blocked('Mutação Vercel fora do escopo local')
-        if tool=='neon' and any(x in args[1:] for x in ('create','delete','deploy','reset','restore')):raise Blocked('Mutação Neon fora do escopo local')
-        if any('--prod'==a or a in ('--environment=production','--target=production') for a in args):raise Blocked('Produção fora do escopo')
+        production=any(a=='--prod' or a in ('--environment=production','--target=production') or
+            (a in ('--environment','--target') and i+1<len(args) and args[i+1]=='production')
+            for i,a in enumerate(args))
+        if production:raise Blocked('Produção fora do escopo')
+        remote_mutation=(tool=='vercel' and len(args)>1 and (args[1] in ('deploy','redeploy','promote','remove','rm') or (len(args)>2 and args[1] in ('alias','env') and args[2] in ('set','add','update','remove','rm')))) or (
+            tool=='neon' and any(x in args[1:] for x in ('create','delete','deploy','reset','restore')))
+        # Ajuda/versão sem opções adicionais são somente leitura. Não aceitar
+        # uma mutação parametrizada como se fosse uma sondagem de capacidades.
+        documentation_only=(effect in ('read','verify') and tool in ('neon','vercel')
+            and len(args)>=2 and args[-1] in ('--help','-h','--version')
+            and all(re.fullmatch(r'[a-z][a-z0-9-]*',a) for a in args[1:-1]))
+        if documentation_only:remote_mutation=False
+        if effect=='hml_write':
+            if self.hml_authorizer is None or self.hml_authorizer(args) is not True:raise Blocked('Comando HML não corresponde ao destino autorizado')
+        elif remote_mutation or (tool in ('vercel','neon') and effect not in ('read','verify')):
+            raise Blocked('Mutação remota fora do escopo local')
         if any(value in arg for value in self.redactor.values for arg in args if len(value)>=8):raise Blocked('Segredo conhecido na linha de comando; usar stdin')
         env={**os.environ,'CI':'1','NO_COLOR':'1','GIT_TERMINAL_PROMPT':'0','PAGER':'cat','PYTHONDONTWRITEBYTECODE':'1',**(extra_env or {})}
         try:

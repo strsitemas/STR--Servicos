@@ -66,6 +66,24 @@ class CoreTests(unittest.TestCase):
         for args in [['git','push'],['vercel','deploy'],['neon','branches','create']]:
             with self.assertRaises(Blocked):ctx.command(args)
         with self.assertRaises(Blocked):ctx.step('prod','x',lambda:None,effect='production')
+    def test_hml_requires_explicit_authorizer_and_rejects_production(self):
+        ctx=self.ctx('hml',allowed=('read','verify','local','git_local','hml_write'))
+        with self.assertRaises(Blocked):ctx.command([sys.executable,'-c','print("blocked")'],effect='hml_write')
+        command=[sys.executable,'-c','print("bound-hml")']
+        ctx.hml_authorizer=lambda args:args==command
+        self.assertEqual(ctx.command(command,effect='hml_write').stdout.strip(),'bound-hml')
+        for args in [['vercel','deploy','--environment','production'],['vercel','deploy','--prod']]:
+            with self.assertRaises(Blocked):ctx.command(args,effect='hml_write')
+    def test_destructive_command_help_is_read_only(self):
+        ctx=self.ctx('help')
+        for tool,subcommands in [('neon',['branches','create']),('vercel',['deploy'])]:
+            exe=self.root/tool
+            exe.write_text('#!'+sys.executable+'\nimport sys\nassert sys.argv[-1] == "--help"\nprint("--parent --no-compute --no-secrets --environment --env")\n')
+            exe.chmod(0o700)
+            response=ctx.command([str(exe),*subcommands,'--help'])
+            self.assertIn('--parent',response.stdout)
+            with self.assertRaises(Blocked):ctx.command([str(exe),*subcommands])
+            with self.assertRaises(Blocked):ctx.command([str(exe),*subcommands,'--name','x','--help'])
     def test_capability_cache_and_missing_flag(self):
         ctx=self.ctx();counter=self.root/'counter';counter.write_text('0')
         help_code='from pathlib import Path;p=Path('+repr(str(counter))+');p.write_text(str(int(p.read_text())+1));print("--needed")'

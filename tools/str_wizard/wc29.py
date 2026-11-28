@@ -24,7 +24,7 @@ def run(root,logs):
                 if not (root/rel).is_file() or hash_file(root/rel)!=expected:raise Blocked('Pacote do núcleo alterado: '+rel)
             scope=sorted(set(registry['files'])|{'tools/str_wizard/package-manifest.json'}|set(files))
             core_hash=digest({'python':sys.version,'core':hash_file(package/'core.py'),'tests':hash_file(package/'tests/test_core.py')})
-            ctx.step('testes_nucleo',core_hash,lambda:ctx.command([sys.executable,'-m','unittest','discover','-s','tools/str_wizard/tests','-p','test_core.py','-v'],effect='verify') and {'passed':14})
+            ctx.step('testes_nucleo',core_hash,lambda:ctx.command([sys.executable,'-m','unittest','discover','-s','tools/str_wizard/tests','-p','test_core.py','-v'],effect='verify') and {'passed':True})
             baseline=json.loads((logs/'v2.4-preview-checkpoint.json').read_text())
             manifest=json.loads((Path(baseline['pacote']).parent/'manifesto.json').read_text())
             for rel,expected in manifest.items():
@@ -87,8 +87,16 @@ def run(root,logs):
             commands=[('api_perfil',['node','--test','tests/wizard/wc29-perfil.test.mjs']),
                 ('tipos_next',nxt+['typegen']),('typescript',tsc+['--noEmit']),
                 ('interface_perfil',pw+['test','--config=playwright.wc29.config.ts','--reporter=list']),('build',nxt+['build'])]
+            reused_all=all(ctx.state['steps'].get(name,{}).get('status')=='passed' and ctx.state['steps'][name].get('fingerprint')==fingerprints[name] for name,_ in commands)
             for name,args in commands:ctx.step(name,fingerprints[name],lambda args=args:ctx.command(args,effect='verify',timeout=300) and {'passed':True})
-            ctx.state['module_state']={'local':'aprovado','migration':'WC-005_preparada_nao_aplicada','runtime':runtime,'legacy_fp':legacy_fp};ctx.save()
+            previous=ctx.state.setdefault('module_state',{})
+            if previous.get('closed_local') and reused_all:
+                git(['merge-base','--is-ancestor',previous['commit'],'HEAD'])
+                bundle=previous['bundle']
+                if not Path(bundle['path']).is_file() or hash_file(bundle['path'])!=bundle['sha256']:raise Blocked('Bundle WC-2.9 anterior ausente/alterado')
+                ctx.log('SKIP | WC-2.9 local já fechado; núcleo atualizado é tratado pelo módulo seguinte')
+                return 0
+            previous.update(local='aprovado',migration='WC-005_preparada_nao_aplicada',runtime=runtime,legacy_fp=legacy_fp);ctx.save()
             result=close_local(ctx,scope,'feat(wizard): adiciona nucleo compartilhado e vinculo local validado',
                 'str/wc29-local',logs/'backups')
             ctx.state['module_state'].update(closed_local=True,commit=result['commit'],tag=result['tag'],bundle=result['bundle']);ctx.save()
