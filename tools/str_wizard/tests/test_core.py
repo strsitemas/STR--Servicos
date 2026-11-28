@@ -121,6 +121,15 @@ class CoreTests(unittest.TestCase):
         ctx.save();again=close_local(ctx,['a.py'],'local module','str/test',self.home/'backups')
         self.assertEqual(again['commit'],result['commit']);self.assertEqual(self.git('rev-parse','HEAD'),result['commit'])
         self.assertEqual(self.git('diff','--cached','--name-only'),'other.txt')
+    def test_binary_commit_resume_and_integrity(self):
+        self.init_git();image=self.root/'hero.png';original=bytes([137,80,78,71,0,168,255,1])
+        image.write_bytes(original);ctx=self.ctx('binary')
+        result=close_local(ctx,['hero.png'],'image module','str/image',self.home/'image-backups')
+        again=close_local(ctx,['hero.png'],'image module','str/image',self.home/'image-backups')
+        self.assertEqual(again['commit'],result['commit'])
+        image.write_bytes(original+b'changed')
+        with self.assertRaises(Blocked):close_local(ctx,['hero.png'],'image module','str/image',self.home/'image-backups')
+        self.assertEqual(self.git('rev-parse','HEAD'),result['commit'])
     def test_git_secret_scan_before_commit(self):
         self.init_git();before=self.git('rev-parse','HEAD');(self.root/'a.py').write_text('key="'+'re_'+'X'*40+'"')
         with self.assertRaises(Blocked):close_local(self.ctx('leak'),['a.py'],'never','str/test',self.home/'backups')

@@ -2,11 +2,12 @@
   "files": {
     "docs/wizard-commander/CORE-1.0.md": "21225f5a8b8abec2fbc4242eb2f9f81665643c8bf2d022e6728f42f516f06ef5",
     "docs/wizard-commander/CORE-1.1-HML.md": "e52855f5bfa1025b1d2ae858c37759ce6de332f3980559315fb8d6549b4d3447",
+    "docs/wizard-commander/CORE-1.1.2-IMAGENS.md": "5600d99754d6f3a501935992c6b1de72804ac49b924eb8b7fede517e8a106707",
     "tools/str_wizard/__init__.py": "dd58df03f2f6ff233371665220839f22bdd51752301aba33e1c49323ad929ea7",
-    "tools/str_wizard/core.py": "22ae6493560266371bb27595f59560710069ebab4bd5b49850d600f8ed40d565",
+    "tools/str_wizard/core.py": "60db354dc37ef0750dc31dc9ede03f45d15890c2ccdcd3e3f99c6574e30f7745",
     "tools/str_wizard/hml_db.cjs": "ef80ef96cb3902be118fb92b4a0746797f7296b2f045fa8d6c529bccaf4a35d9",
-    "tools/str_wizard/run.py": "2d3583831f5f9e1dfadc65a9170a82ec1249761df0fc55e7eb4b288b194a0252",
-    "tools/str_wizard/tests/test_core.py": "e2a9ed85fcf2e5f0920978c64e84f1c748a26562dbb5a48235dfae731019c087",
+    "tools/str_wizard/run.py": "1a662d50e2a778b853c686d75d95c9eaa1513b5258cc2b5c5949b623179a5455",
+    "tools/str_wizard/tests/test_core.py": "9197f5a06dcf38c5cf27cf85875af17ade001b17256eae0219d21ef8265baaf8",
     "tools/str_wizard/wc29-files.json": "7c2f360ba4d7c1097147d9312118ce4e414f587117d05b1893817efd072f79e5",
     "tools/str_wizard/wc29.py": "2571b055d1b0613cebdfae01dad93660dc040d0df5c1a4ff615b3ad3beeceed4",
     "tools/str_wizard/wc30-sql.json": "a84fe25e85a70a2e352583de2c50d8d1d1033479988b58ac40809a35a5720f9c",
@@ -17,13 +18,18 @@
     "tools/str_wizard/wc32-files.json": "5fb00215d209588f0470b6731893a959fc5759330ba0abfd268cd8ecb6efbfda",
     "tools/str_wizard/wc32-previous-files.json": "45529d6e4552cda190f125e9a19c8482561b12b719699f0e6a240841ae58caf1",
     "tools/str_wizard/wc32.py": "bf9ea8393f00f36363ae368d033ab2d17801523910304893571e7fb676daaa2d",
-    "tools/str_wizard/wc32_hml.py": "8ee682864cc0d5176f2eb66c0ddd25547767f17af5a1651dc4978d52d57c79a4"
+    "tools/str_wizard/wc32_hml.py": "8ee682864cc0d5176f2eb66c0ddd25547767f17af5a1651dc4978d52d57c79a4",
+    "tools/str_wizard/wc33-assets.json": "1d888a59ccc30d43f5773b9aaeaa9dff977fe545ed7f118f87378320dac4648f",
+    "tools/str_wizard/wc33-files.json": "8e90a232d76598feabf2b59e10482f4ace58a9c3b1bdba5d31670f2986614bba",
+    "tools/str_wizard/wc33.py": "35a9b15b84d996776a7f007c843b07323ef20ff459f143979db368cd0055fee3",
+    "tools/str_wizard/wc33_hml.py": "4ec45005002d47e41bc9f5d4acd5cc1b69c0cd5ce57ec0d06307e96e5635f1cd"
   },
   "modules": [
     "wc29",
     "wc30",
     "wc31",
-    "wc32"
+    "wc32",
+    "wc33"
   ],
-  "version": "1.1.1"
+  "version": "1.1.2"
 }

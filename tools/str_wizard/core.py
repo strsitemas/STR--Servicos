@@ -6,7 +6,7 @@ import fcntl,hashlib,json,os,re,signal,subprocess,tempfile,time
 from dataclasses import dataclass
 from pathlib import Path
 
-VERSION='1.1.1'
+VERSION='1.1.2'
 RETRY=object()
 class Blocked(RuntimeError):pass
 class CommandError(Blocked):pass
@@ -256,8 +256,9 @@ def close_local(ctx,paths,message,tag_prefix,backup_dir):
     if entry.get('status')=='passed':
         commit=entry['result']['commit'];git(['merge-base','--is-ancestor',commit,'HEAD'])
         for rel in paths:
-            current=(ctx.root/rel).read_bytes()
-            if git(['show',commit+':'+rel]).stdout.encode()!=current:raise Blocked('Arquivo mudou depois do fechamento: '+rel)
+            path=ctx.root/rel
+            if path.is_symlink() or not path.is_file():raise Blocked('Arquivo fechado ausente/simbólico: '+rel)
+            if git(['hash-object','--no-filters','--',rel]).stdout.strip()!=rev(commit+':'+rel):raise Blocked('Arquivo mudou depois do fechamento: '+rel)
         result=entry['result']
     else:
         staged=[x for x in git(['diff','--cached','--name-only','-z']).stdout.split('\0') if x]

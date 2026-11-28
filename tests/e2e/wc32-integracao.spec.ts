@@ -7,7 +7,7 @@ async function mocks(page:import('@playwright/test').Page,modo='visitante'){
  await page.route('**/api/wizard/perfil',r=>r.fulfill({json:{tipo:'CLIENTE',perfil:{id:'cliente-perfil',nome:'Cliente de teste',ativo:true}}}));
 }
 test('WC32 entrada e catálogo livres; escolha preservada até cadastro',async({page})=>{
- await mocks(page);await page.goto('/');await expect(page.getByRole('heading',{name:'Mais praticidade para cuidar do seu lar.'})).toBeVisible();
+ await mocks(page);await page.goto('/');await expect(page.getByRole('heading',{name:/Sua casa bem cuidada/})).toBeVisible();
  await page.getByRole('link',{name:'Conhecer os serviços',exact:true}).click();await page.getByRole('link',{name:'Escolher Limpeza de teste'}).click();
  await expect(page.getByLabel('Serviço',{exact:true})).toHaveValue(servico);await page.getByRole('link',{name:'Criar conta de cliente',exact:true}).click();
  await expect(page).toHaveURL(/\/wizard\/cadastro\?next=\/contratar/);
