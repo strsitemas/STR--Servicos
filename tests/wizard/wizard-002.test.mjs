@@ -17,5 +17,7 @@ test('mudança de status e auditoria são atômicas', () => {
 test('credencial não libera catálogo sem confirmação', () => {
   const src = read('src/app/api/wizard/profissionais/route.ts');
   assert.match(src, /!user\.email_confirmado/);
-  assert.match(src, /p\.status = 'APROVADO'/);
+  const consulta = read('src/lib/wizard/profissionais.ts');
+  assert.match(consulta, /ca\.status = 'APROVADO'/);
+  assert.match(consulta, /cl\.ativo = TRUE/);
 });

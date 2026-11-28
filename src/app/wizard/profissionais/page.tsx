@@ -1,0 +1,72 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import type { ProfissionalSelecionavel } from "@/lib/wizard/profissionais";
+
+type Estado = "carregando" | "pronto" | "erro";
+export default function ProfissionaisPage() {
+  const [profissionais, setProfissionais] = useState<ProfissionalSelecionavel[]>([]);
+  const [cursor, setCursor] = useState<string | null>(null);
+  const [estado, setEstado] = useState<Estado>("carregando");
+  const [msg, setMsg] = useState("");
+  const [selecionado, setSelecionado] = useState<ProfissionalSelecionavel | null>(null);
+  const [selecionando, setSelecionando] = useState(false);
+  const listRequest = useRef<AbortController | null>(null);
+  const selectionRequest = useRef<AbortController | null>(null);
+  async function carregar(apos: string | null = null) {
+    listRequest.current?.abort(); selectionRequest.current?.abort(); setSelecionando(false);
+    const controller = new AbortController(); listRequest.current = controller;
+    setEstado("carregando"); setMsg(""); setSelecionado(null);
+    try {
+      const r = await fetch("/api/wizard/profissionais" + (apos ? "?cursor=" + encodeURIComponent(apos) : ""),
+        { cache: "no-store", signal: controller.signal });
+      const j = await r.json();
+      if (controller.signal.aborted) return;
+      if (!r.ok) { setProfissionais([]); setCursor(null); throw new Error(j.erro || "Consulta indisponível."); }
+      setProfissionais(old => apos ? [...old, ...j.profissionais] : j.profissionais);
+      setCursor(j.proximoCursor); setEstado("pronto");
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      setEstado("erro"); setMsg(error instanceof Error ? error.message : "Não foi possível conectar.");
+    }
+  }
+  useEffect(() => {
+    void carregar();
+    return () => { listRequest.current?.abort(); selectionRequest.current?.abort(); };
+  }, []);
+  async function selecionar(id: string) {
+    if (selecionando) return;
+    selectionRequest.current?.abort();
+    const controller = new AbortController(); selectionRequest.current = controller;
+    setSelecionando(true); setSelecionado(null); setMsg("");
+    try {
+      const r = await fetch("/api/wizard/profissionais?id=" + encodeURIComponent(id), { cache: "no-store", signal: controller.signal });
+      const j = await r.json();
+      if (controller.signal.aborted) return;
+      if (!r.ok) {
+        if (r.status === 401 || r.status === 403) { setProfissionais([]); setCursor(null); }
+        if (r.status === 404) setProfissionais(old => old.filter(p => p.id !== id));
+        throw new Error(j.erro || "Seleção indisponível.");
+      }
+      setSelecionado(j.profissional);
+      setMsg("Profissional selecionado. Nenhuma solicitação foi criada.");
+    } catch (error) {
+      if (!controller.signal.aborted) setMsg(error instanceof Error ? error.message : "Não foi possível conectar.");
+    } finally { if (!controller.signal.aborted) setSelecionando(false); }
+  }
+  return <main className="mx-auto max-w-3xl space-y-5 p-8">
+    <h1 className="text-2xl font-bold">Escolher profissional</h1>
+    <p>Conheça os profissionais aprovados pela STR. A disponibilidade por data e a solicitação do serviço serão verificadas na próxima etapa.</p>
+    <nav className="flex gap-5"><Link href="/wizard/conta">Minha conta e cadastro</Link><Link href="/wizard/entrar">Entrar</Link></nav>
+    <p role="status">{estado === "carregando" ? "Consultando profissionais..." : msg}</p>
+    {estado === "erro" && <button className="rounded border p-3" onClick={() => void carregar()}>Tentar novamente</button>}
+    {estado === "pronto" && profissionais.length === 0 && <p>Nenhum profissional elegível encontrado.</p>}
+    <ul className="space-y-4">{profissionais.map(p => <li key={p.id} className="rounded border p-4">
+      <h2 className="font-bold">{p.nome}</h2><p>{p.cidade} — {p.uf}</p><p>{p.especialidade}</p>
+      {p.apresentacao && <p>{p.apresentacao}</p>}
+      <button disabled={selecionando || estado === "carregando"} className="mt-3 rounded border p-3" onClick={() => void selecionar(p.id)} aria-pressed={selecionado?.id === p.id}>Selecionar {p.nome}</button>
+    </li>)}</ul>
+    {cursor && estado === "pronto" && <button className="rounded border p-3" onClick={() => void carregar(cursor)}>Carregar mais profissionais</button>}
+    {selecionado && <section aria-label="Profissional selecionado" className="rounded border p-4"><h2 className="font-bold">Sua escolha</h2><p>{selecionado.nome}</p><p>Escolha conferida neste momento. Ainda não há reserva ou contratação.</p></section>}
+  </main>;
+}

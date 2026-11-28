@@ -1,17 +1,28 @@
-import { bancoWizard } from "@/lib/wizard/database";
 import { sessao } from "@/lib/wizard/session";
 import { jsonError } from "@/lib/wizard/security";
+import { vinculosHabilitados } from "@/lib/wizard/perfil";
+import { profissionaisElegiveis } from "@/lib/wizard/profissionais";
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function GET(req: Request) {
+  if (!vinculosHabilitados()) return jsonError(503, "Consulta temporariamente indisponível");
   try {
     const user = await sessao(req);
-    if (!user || user.papel !== "CLIENTE" || !user.email_confirmado) return jsonError(403, "Cliente com contato confirmado necessário");
-    const sql = bancoWizard(); if (!sql) return jsonError(503, "Indisponível");
-    const rows = await sql`
-      SELECT c.id, c.nome, p.cidade, p.uf, p.especialidade
-      FROM str_servicos.candidaturas_profissionais p
-      JOIN str_servicos.contas c ON c.id = p.conta_id
-      WHERE p.status = 'APROVADO' AND c.email_confirmado = TRUE
-      ORDER BY c.nome LIMIT 50`;
-    return Response.json({ profissionais: rows }, { headers: { "Cache-Control": "private, no-store" } });
-  } catch { return jsonError(503, "Consulta indisponível"); }
+    if (!user) return jsonError(401, "Entre com sua conta");
+    if (user.papel !== "CLIENTE" || !user.email_confirmado)
+      return jsonError(403, "Cliente com contato confirmado necessário");
+    const params = new URL(req.url).searchParams;
+    const id = params.get("id"), cursor = params.get("cursor");
+    if (params.getAll("id").length > 1 || params.getAll("cursor").length > 1 ||
+        (id !== null && !uuid.test(id)) || (cursor !== null && !uuid.test(cursor)) || (id && cursor))
+      return jsonError(400, "Identificador de profissional inválido");
+    const resultado = await profissionaisElegiveis(String(user.id), id, cursor);
+    if (!resultado.permitido) return jsonError(403, "Complete e mantenha ativo seu cadastro de cliente");
+    const headers = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
+    if (id) {
+      if (!resultado.profissionais.length) return jsonError(404, "Profissional indisponível para seleção");
+      return Response.json({ profissional: resultado.profissionais[0] }, { headers });
+    }
+    const profissionais = resultado.profissionais.slice(0, 20);
+    return Response.json({ profissionais, proximoCursor: resultado.profissionais.length > 20 ? profissionais.at(-1)!.id : null }, { headers });
+  } catch { return jsonError(503, "Consulta temporariamente indisponível"); }
 }
