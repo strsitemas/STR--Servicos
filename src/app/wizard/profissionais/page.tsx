@@ -61,7 +61,7 @@ export default function ProfissionaisPage() {
   }
   return <main className="mx-auto max-w-3xl space-y-5 p-8">
     <h1 className="text-2xl font-bold">Escolher profissional</h1>
-    <p>Conheça os profissionais aprovados pela STR. Quando você escolhe um serviço, a lista mostra somente profissionais vinculados a ele. Os horários serão definidos exclusivamente pelo prestador. A consulta de disponibilidade e a contratação ainda não estão disponíveis.</p>
+    <p>Conheça os profissionais aprovados pela STR. Quando você escolhe um serviço, a lista mostra somente profissionais vinculados a ele. Os horários são definidos exclusivamente pelo prestador. Consulte a disponibilidade declarada; a contratação ainda não está disponível.</p>
     <nav className="flex gap-5"><Link href="/contratar">Voltar à escolha do serviço</Link><Link href="/wizard/conta">Minha conta e cadastro</Link>{autorizado ? <BotaoSair /> : <Link href="/wizard/entrar">Entrar</Link>}</nav>
     <p role="status">{estado === "carregando" ? "Consultando profissionais..." : msg}</p>
     {estado === "erro" && <button className="rounded border p-3" onClick={() => void carregar()}>Tentar novamente</button>}
@@ -72,6 +72,6 @@ export default function ProfissionaisPage() {
       <button disabled={selecionando || estado === "carregando"} className="mt-3 rounded border p-3" onClick={() => void selecionar(p.id)} aria-pressed={selecionado?.id === p.id}>Selecionar {p.nome}</button>
     </li>)}</ul>
     {cursor && estado === "pronto" && <button className="rounded border p-3" onClick={() => void carregar(cursor)}>Carregar mais profissionais</button>}
-    {selecionado && <section aria-label="Profissional selecionado" className="rounded border p-4"><h2 className="font-bold">Sua escolha</h2><p>{selecionado.nome}</p><p>Escolha conferida neste momento. Ainda não há reserva ou contratação.</p>{servico.current ? <PreferenciaServico key={selecionado.id+servico.current}/> : <Link href="/contratar">Escolha um serviço para continuar</Link>}</section>}
+    {selecionado && <section aria-label="Profissional selecionado" className="rounded border p-4"><h2 className="font-bold">Sua escolha</h2><p>{selecionado.nome}</p><p>Escolha conferida neste momento. Ainda não há reserva ou contratação.</p>{servico.current ? <PreferenciaServico key={selecionado.id+servico.current} id={selecionado.id} servico={servico.current}/> : <Link href="/contratar">Escolha um serviço para continuar</Link>}</section>}
   </main>;
 }

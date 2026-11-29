@@ -1,0 +1,6 @@
+{
+  "sha256": "786a2e9a16d7ee778763078f6de0285307b762aa2a7ab6ac56edbda5cc2648a2",
+  "statements": [
+    "CREATE TABLE str_servicos.agendas_profissionais (\n conta_id uuid PRIMARY KEY REFERENCES str_servicos.contas(id) ON DELETE CASCADE,\n revisao integer NOT NULL CHECK(revisao>0),\n janelas jsonb NOT NULL CHECK(jsonb_typeof(janelas)='array' AND jsonb_array_length(janelas)<=56),\n bloqueios jsonb NOT NULL CHECK(jsonb_typeof(bloqueios)='array' AND jsonb_array_length(bloqueios)<=366),\n pausa boolean NOT NULL, atualizado_em timestamptz NOT NULL DEFAULT now()\n);"
+  ]
+}
