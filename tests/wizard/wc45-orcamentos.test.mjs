@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const sql=readFileSync('db/migrations/20261129_wc_009_orcamentos.sql','utf8');
+const api=readFileSync('src/app/api/wizard/orcamentos/route.ts','utf8');
+const page=readFileSync('src/app/wizard/orcamentos/page.tsx','utf8');
+test('total em centavos e histórico por revisão',()=>{assert.match(sql,/GENERATED ALWAYS AS \(mao_obra\+materiais\+deslocamento\+adicionais-desconto\) STORED/);assert.match(sql,/PRIMARY KEY\(solicitacao_id,revisao\)/);assert.doesNotMatch(sql,/UPDATE str_servicos\.orcamentos_servico/);});
+test('titularidade, lock e proteção do aceite',()=>{assert.match(sql,/p_ator IN \(cliente_conta_id,prestador_conta_id\) FOR UPDATE/);assert.match(sql,/n<>p_rev/);assert.match(sql,/o.status='ACEITO'/);assert.match(sql,/papel<>'PROFISSIONAL'/);assert.match(sql,/papel<>'CLIENTE'/);});
+test('API autenticada, sem cache, valores inteiros e origem',()=>{for(const m of ['sessao(req)','email_confirmado','mesmaOrigem(req)','Number.isSafeInteger','private, no-store'])assert.ok(api.includes(m));assert.doesNotMatch(api,/export const dynamic/);});
+test('interface sem cobrança ou comissão',()=>{assert.ok(page.includes('Não há comissão da STR'));assert.ok(page.includes('Histórico de revisões'));assert.ok(page.includes('Solicitar alterações'));assert.ok(page.includes('Aceitar orçamento'));});
