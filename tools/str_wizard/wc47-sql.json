@@ -1,0 +1,8 @@
+{
+  "sha256": "80a0274e9aa211aed9df06db8640a6496f846d3f7491e74271d8b87b6e2d2702",
+  "statements": [
+    "CREATE TABLE str_servicos.planos_portal (\n codigo text PRIMARY KEY CHECK(codigo IN ('EXPERIMENTAL','AVULSO','MENSAL')),\n preco_centavos integer NOT NULL CHECK(preco_centavos BETWEEN 0 AND 1000000),\n dias integer NOT NULL CHECK(dias BETWEEN 0 AND 365),\n ativo boolean NOT NULL DEFAULT true,\n beneficios text NOT NULL CHECK(length(beneficios) BETWEEN 5 AND 1000),\n revisao integer NOT NULL DEFAULT 1 CHECK(revisao>0),\n atualizado_em timestamptz NOT NULL DEFAULT now(),\n CHECK((codigo='EXPERIMENTAL' AND preco_centavos=0 AND dias>0) OR (codigo='AVULSO' AND preco_centavos>0 AND dias=0) OR (codigo='MENSAL' AND preco_centavos>0 AND dias>0))\n)",
+    "CREATE TABLE str_servicos.planos_portal_historico (\n codigo text NOT NULL REFERENCES str_servicos.planos_portal(codigo),\n revisao integer NOT NULL, ator_conta_id uuid NOT NULL REFERENCES str_servicos.contas(id),\n anterior jsonb NOT NULL, novo jsonb NOT NULL, criado_em timestamptz NOT NULL DEFAULT now(),\n PRIMARY KEY(codigo,revisao)\n)",
+    "INSERT INTO str_servicos.planos_portal(codigo,preco_centavos,dias,ativo,beneficios) VALUES\n ('EXPERIMENTAL',0,30,true,'Experimente os recursos do portal sem cobrança.'),\n ('AVULSO',500,0,false,'Uma liberação de negociação, sem mensalidade.'),\n ('MENSAL',2500,30,false,'Acesso às negociações durante o período do plano.')"
+  ]
+}
