@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import AgendaAutonoma from "@/components/wizard/agenda-autonoma";
 import MinhaApresentacao from "@/components/wizard/minha-apresentacao";
 import MeusServicos from "@/components/wizard/meus-servicos";
 type Perfil = { nome: string; ativo: boolean; status_validacao?: string; cidade?: string; uf?: string };
@@ -39,7 +40,7 @@ export default function PerfilConta({ papel, confirmado }: { papel: string; conf
     </>}
     {falta && <><button className="mt-3 rounded border p-3 disabled:opacity-50" onClick={completar} disabled={ocupado || precisaConfirmar}>{ocupado ? "Aguarde..." : "Completar meu cadastro"}</button>
       {precisaConfirmar && <p>Confirme seu e-mail antes de completar o cadastro.</p>}</>}
-    {perfil && papel === "PROFISSIONAL" && <><MinhaApresentacao /><MeusServicos /></>}
+    {perfil && papel === "PROFISSIONAL" && <><MinhaApresentacao /><MeusServicos /><AgendaAutonoma /></>}
     <p aria-live="polite">{mensagem}</p>
   </section>;
 }
