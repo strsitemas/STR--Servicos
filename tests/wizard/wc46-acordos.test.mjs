@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const sql=readFileSync('db/migrations/20261129_wc_010_acordos.sql','utf8');
+const api=readFileSync('src/app/api/wizard/acordos/route.ts','utf8');
+const page=readFileSync('src/app/wizard/acordos/page.tsx','utf8');
+test('acordo vinculado a orçamento e revisão, sem atualização de snapshot',()=>{assert.match(sql,/FOREIGN KEY\(solicitacao_id,revisao_orcamento\)/);assert.match(sql,/a\.snapshot/);assert.match(sql,/a.status='FORMALIZADO'/);assert.doesNotMatch(sql,/UPDATE str_servicos\.acordos_servico/);});
+test('titularidade, concorrência, orçamento aceito e papéis',()=>{for(const v of ['p_ator IN (cliente_conta_id,prestador_conta_id) FOR UPDATE','n<>p_rev',"o.status<>'ACEITO'","papel<>'PROFISSIONAL'","papel<>'CLIENTE'"])assert.ok(sql.includes(v));});
+test('API autenticada, sem cache e aceite explícito',()=>{for(const v of ['sessao(req)','mesmaOrigem(req)','private, no-store','b.aceite!==true'])assert.ok(api.includes(v));assert.doesNotMatch(api,/export const dynamic/);});
+test('interface com histórico e pagamento direto',()=>{for(const v of ['Histórico de aceites e revisões','Confirmar acordo','Condições de cancelamento','pagamento é diretamente entre as partes'])assert.ok(page.includes(v));});
