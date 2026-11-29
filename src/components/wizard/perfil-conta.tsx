@@ -41,6 +41,6 @@ export default function PerfilConta({ papel, confirmado }: { papel: string; conf
     {falta && <><button className="mt-3 rounded border p-3 disabled:opacity-50" onClick={completar} disabled={ocupado || precisaConfirmar}>{ocupado ? "Aguarde..." : "Completar meu cadastro"}</button>
       {precisaConfirmar && <p>Confirme seu e-mail antes de completar o cadastro.</p>}</>}
     {perfil && papel === "PROFISSIONAL" && <><MinhaApresentacao /><MeusServicos /><AgendaAutonoma /></>}
-    <p aria-live="polite">{mensagem}</p>
+    <p aria-live="polite">{mensagem}</p>{perfil && confirmado && (papel === "CLIENTE" || papel === "PROFISSIONAL") && <p className="mt-3"><a className="underline" href="/wizard/solicitacoes">Minhas solicitações</a></p>}
   </section>;
 }

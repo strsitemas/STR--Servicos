@@ -61,7 +61,7 @@ export default function ProfissionaisPage() {
   }
   return <main className="mx-auto max-w-3xl space-y-5 p-8">
     <h1 className="text-2xl font-bold">Escolher profissional</h1>
-    <p>Conheça os profissionais aprovados pela STR. Quando você escolhe um serviço, a lista mostra somente profissionais vinculados a ele. Os horários são definidos exclusivamente pelo prestador. Consulte a disponibilidade declarada; a contratação ainda não está disponível.</p>
+    <p>Conheça os profissionais aprovados pela STR. Quando você escolhe um serviço, a lista mostra somente profissionais vinculados a ele. Os horários são definidos exclusivamente pelo prestador. Consulte a disponibilidade e envie uma solicitação; o aceite não constitui contratação definitiva.</p>
     <nav className="flex gap-5"><Link href="/contratar">Voltar à escolha do serviço</Link><Link href="/wizard/conta">Minha conta e cadastro</Link>{autorizado ? <BotaoSair /> : <Link href="/wizard/entrar">Entrar</Link>}</nav>
     <p role="status">{estado === "carregando" ? "Consultando profissionais..." : msg}</p>
     {estado === "erro" && <button className="rounded border p-3" onClick={() => void carregar()}>Tentar novamente</button>}

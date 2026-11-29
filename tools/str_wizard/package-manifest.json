@@ -7,7 +7,7 @@
     "tools/str_wizard/__init__.py": "dd58df03f2f6ff233371665220839f22bdd51752301aba33e1c49323ad929ea7",
     "tools/str_wizard/core.py": "60db354dc37ef0750dc31dc9ede03f45d15890c2ccdcd3e3f99c6574e30f7745",
     "tools/str_wizard/hml_db.cjs": "ef80ef96cb3902be118fb92b4a0746797f7296b2f045fa8d6c529bccaf4a35d9",
-    "tools/str_wizard/run.py": "a1ccbf2b242c5e554f1a7cf1e3808b8df7370c362313ad58ef7fb02d878f9986",
+    "tools/str_wizard/run.py": "16b33f091d1e20f2fd11763ec4d523e69fed4a8ebadfb9e622cc9606e2f5f8e3",
     "tools/str_wizard/tests/test_core.py": "9197f5a06dcf38c5cf27cf85875af17ade001b17256eae0219d21ef8265baaf8",
     "tools/str_wizard/tests/test_wc34.py": "35ff89d0608007f6884adf8c66d8cf78161f351080fc4817bae8d5d559ccd437",
     "tools/str_wizard/tests/test_wc35.py": "189415d6231c36e26dcc04d80c65f9544a5e5e9c888ed5e08868645f40c07de2",
@@ -51,7 +51,9 @@
     "tools/str_wizard/wc41-files.json": "8492f3a7bdced710535b1022262aa662c7c5a414699268ac7db4405c3ea91a1d",
     "tools/str_wizard/wc41-sql.json": "b2a17e4c96a4aa8f92834f76aac8fdddebcfed20fab8ee442e9588e10d1f575c",
     "tools/str_wizard/wc41.py": "166c4eebfbae43c5eeaf07a60386497344ac387cd84cad4926b24354b2994311",
-    "tools/str_wizard/wc41_hml.py": "da0cc60662992ee15b9b5b4e1cecf94df48fa5fb6b29bd58fd2c2faeeefe08f7"
+    "tools/str_wizard/wc41_hml.py": "da0cc60662992ee15b9b5b4e1cecf94df48fa5fb6b29bd58fd2c2faeeefe08f7",
+    "tools/str_wizard/wc42-files.json": "0b2ba255cb9c7868abb5c2dac1315c76b71cc230d1a8e21c15d2618801180ea2",
+    "tools/str_wizard/wc42.py": "c59a3cfdcfb543766ab10a70335ecaa006d7e2ef4efb5042137d0946950e8100"
   },
   "modules": [
     "wc29",
@@ -65,7 +67,9 @@
     "wc37",
     "wc38",
     "wc39",
-    "wc40"
+    "wc40",
+    "wc41",
+    "wc42"
   ],
   "version": "1.1.2"
 }

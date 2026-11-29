@@ -4,6 +4,7 @@ import {bancoWizard} from '@/lib/wizard/database';
 import {vinculosHabilitados} from '@/lib/wizard/perfil';
 import {profissionaisElegiveis} from '@/lib/wizard/profissionais';
 import {validar} from '@/lib/wizard/agenda';
+import {subtrairOcupados} from '@/lib/wizard/solicitacoes';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function GET(req:Request){
  if(!vinculosHabilitados())return jsonError(503,'Consulta indisponível');
@@ -16,6 +17,8 @@ export async function GET(req:Request){
  const a=validar(rows[0]);const hoje=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const agora=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
  const horarios=!a||a.pausa||a.bloqueios.includes(data)||data<hoje?[]:a.janelas.filter(j=>j.dia===d.getUTCDay()&&(data!==hoje||j.inicio>=agora)).map(({inicio,fim})=>({inicio,fim})).sort((x,y)=>x.inicio.localeCompare(y.inicio));
- return Response.json({data,horarios,fuso:'America/Sao_Paulo'},{headers:{'Cache-Control':'private, no-store'}});
+ const ocupados=horarios.length?await sql`SELECT to_char(x.inicio,'HH24:MI') AS inicio,to_char(x.fim,'HH24:MI') AS fim FROM str_servicos.solicitacoes_servico x JOIN str_servicos.profissionais p ON p.conta_id=x.prestador_conta_id WHERE p.id=${id}::uuid AND x.data=${data}::date AND x.status='ACEITA'`:[];
+ const livres=subtrairOcupados(horarios,ocupados.map(x=>({inicio:String(x.inicio),fim:String(x.fim)})));
+ return Response.json({data,horarios:livres,fuso:'America/Sao_Paulo'},{headers:{'Cache-Control':'private, no-store'}});
  }catch{return jsonError(503,'Consulta indisponível');}
 }
