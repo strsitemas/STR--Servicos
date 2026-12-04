@@ -7,7 +7,7 @@
     "tools/str_wizard/__init__.py": "dd58df03f2f6ff233371665220839f22bdd51752301aba33e1c49323ad929ea7",
     "tools/str_wizard/core.py": "60db354dc37ef0750dc31dc9ede03f45d15890c2ccdcd3e3f99c6574e30f7745",
     "tools/str_wizard/hml_db.cjs": "ef80ef96cb3902be118fb92b4a0746797f7296b2f045fa8d6c529bccaf4a35d9",
-    "tools/str_wizard/run.py": "cc807597e8b105bbbbf61c496e4da18c9e0b1e2293870abc4cc98ae1cf4cf7d8",
+    "tools/str_wizard/run.py": "667828db2eb4c64ec08983edc1721bd89e6f772cd33a3d9c34c95c08a51d57fb",
     "tools/str_wizard/tests/test_core.py": "9197f5a06dcf38c5cf27cf85875af17ade001b17256eae0219d21ef8265baaf8",
     "tools/str_wizard/tests/test_wc34.py": "35ff89d0608007f6884adf8c66d8cf78161f351080fc4817bae8d5d559ccd437",
     "tools/str_wizard/tests/test_wc35.py": "189415d6231c36e26dcc04d80c65f9544a5e5e9c888ed5e08868645f40c07de2",
@@ -64,9 +64,11 @@
     "tools/str_wizard/wc46-files.json": "1628792daaf63595edba52cf94544c09020ace7785ca03d3bb4f212d5e391b0c",
     "tools/str_wizard/wc46-sql.json": "4d52ac1fba5280da137658d9302e9aa08a5efeb565d2ff878502502359952107",
     "tools/str_wizard/wc46.py": "dac912eb90d9bef1cb93b1cde070b457c454e6007dfda67fb4657fe504cb3a62",
-    "tools/str_wizard/wc47.py": "239bda508e45b91192e3a068818ba396d2295ecaae0a256016e0807bab47dc2b",
     "tools/str_wizard/wc47-files.json": "0cb090b2b0683f952e074943f918af5ea7a757b80feadd1da7e296bd0a1deb72",
-    "tools/str_wizard/wc47-sql.json": "2bda4c37e82b12a74fc199d15a0ac90a19b2b3b4f740d63e2d22c461a1b7c147"
+    "tools/str_wizard/wc47-sql.json": "2bda4c37e82b12a74fc199d15a0ac90a19b2b3b4f740d63e2d22c461a1b7c147",
+    "tools/str_wizard/wc47.py": "239bda508e45b91192e3a068818ba396d2295ecaae0a256016e0807bab47dc2b",
+    "tools/str_wizard/wc48-files.json": "922e623fd0fc8b7d63668f16cc5389ef2ccaf7580b2989dcc9dd531f92a26ef3",
+    "tools/str_wizard/wc48.py": "56f7004b546efe13630239df74b60a8cbf8fd7f262477483bd68e1f035f5a4db"
   },
   "modules": [
     "wc29",
@@ -85,7 +87,10 @@
     "wc42",
     "wc43",
     "wc44",
-    "wc45"
+    "wc45",
+    "wc46",
+    "wc47",
+    "wc48"
   ],
   "version": "1.1.2"
 }

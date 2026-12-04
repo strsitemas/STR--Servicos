@@ -34,11 +34,13 @@ from str_wizard.wc46 import run as run_wc46
 
 from str_wizard.wc47 import run as run_wc47
 
+from str_wizard.wc48 import run as run_wc48
+
 def main():
     parser=argparse.ArgumentParser(description='STR Wizard Core 1.1.2 — módulos locais e HML')
-    parser.add_argument('module',choices=['wc29','wc30','wc31','wc32','wc33','wc34','wc35','wc36','wc37','wc38','wc39','wc40','wc41','wc42','wc43','wc44','wc45','wc46','wc47'])
+    parser.add_argument('module',choices=['wc29','wc30','wc31','wc32','wc33','wc34','wc35','wc36','wc37','wc38','wc39','wc40','wc41','wc42','wc43','wc44','wc45','wc46','wc47','wc48'])
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[2]
     logs=Path.home()/'Projetos/str-servicos-logs/wizard-commander'
-    return {'wc29':run_wc29,'wc30':run_wc30,'wc31':run_wc31,'wc32':run_wc32,'wc33':run_wc33,'wc34':run_wc34,'wc35':run_wc35,'wc36':run_wc36,'wc37':run_wc37,'wc38':run_wc38,'wc39':run_wc39,'wc40':run_wc40,'wc41':run_wc41,'wc42':run_wc42,'wc43':run_wc43,'wc44':run_wc44,'wc45':run_wc45,'wc46':run_wc46,'wc47':run_wc47}[args.module](root,logs)
+    return {'wc29':run_wc29,'wc30':run_wc30,'wc31':run_wc31,'wc32':run_wc32,'wc33':run_wc33,'wc34':run_wc34,'wc35':run_wc35,'wc36':run_wc36,'wc37':run_wc37,'wc38':run_wc38,'wc39':run_wc39,'wc40':run_wc40,'wc41':run_wc41,'wc42':run_wc42,'wc43':run_wc43,'wc44':run_wc44,'wc45':run_wc45,'wc46':run_wc46,'wc47':run_wc47,'wc48':run_wc48}[args.module](root,logs)
 if __name__=='__main__':sys.exit(main())
