@@ -6,7 +6,7 @@ const headers={'Cache-Control':'private, no-store'};
 async function atender(req:Request){
  try{const admin=await administrador(req);if(!admin)return jsonError(403,'Acesso exclusivo da administração STR');
  const sql=bancoWizard();if(!sql)return jsonError(503,'Planos indisponíveis');
- if(req.method==='GET'){const planos=await sql`SELECT codigo,preco_centavos,dias,ativo,beneficios,revisao FROM str_servicos.planos_portal ORDER BY codigo`;return Response.json({planos,cobrancaDisponivel:false},{headers});}
+ if(req.method==='GET'){const planos=await sql`SELECT codigo,preco_centavos,dias,ativo,beneficios,revisao FROM str_servicos.planos_portal WHERE codigo IN ('AVULSO','MENSAL') ORDER BY dias`;return Response.json({planos,cobrancaDisponivel:false},{headers});}
  if(!mesmaOrigem(req))return jsonError(403,'Origem inválida');
  const p=await jsonLimitado(req);if(!planoValido(p))return jsonError(400,'Confira os valores, benefícios e a duração');
  const rows=await sql`WITH anterior AS MATERIALIZED (SELECT * FROM str_servicos.planos_portal WHERE codigo=${p.codigo} AND revisao=${p.revisao} FOR UPDATE),

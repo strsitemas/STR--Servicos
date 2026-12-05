@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(p,'utf8');
+test('checkout e webhook somente pagamento unico',()=>{const p=read('src/app/api/wizard/pagamentos/route.ts'),w=read('src/app/api/wizard/pagamentos/webhook/route.ts');assert.match(p,/mode:'payment'/);assert.match(p,/p.type!=='one_time'/);assert.match(w,/s.mode!=='payment'/);assert.doesNotMatch(p+w,/['"]subscription['"]/);});
+test('contato protegido no servidor e pesquisa livre',()=>{const s=read('src/app/api/wizard/solicitacoes/route.ts');assert.ok(s.indexOf('await bloquearSemAcesso(id)')<s.indexOf('str_servicos.wc42_criar'));assert.match(read('src/lib/wizard/acesso-comercial.ts'),/inicio<=now\(\) AND fim>now\(\)/);assert.doesNotMatch(read('src/app/api/wizard/profissionais/route.ts'),/bloquearSemAcesso/);});

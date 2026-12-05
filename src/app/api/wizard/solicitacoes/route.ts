@@ -1,3 +1,4 @@
+import {bloquearSemAcesso} from '@/lib/wizard/acesso-comercial';
 import {sessao} from '@/lib/wizard/session';
 import {jsonError} from '@/lib/wizard/security';
 import {bancoWizard} from '@/lib/wizard/database';
@@ -23,6 +24,7 @@ async function atender(req:Request){
    if(c.papel!=='CLIENTE')return jsonError(403,'Área do tomador');
    const p=periodo(b),endereco=texto(b.endereco,5,300),detalhes=texto(b.detalhes,5,1000);
    if(!p||!endereco||!detalhes||!uuid(b.profissional)||!uuid(b.servico))return jsonError(400,'Confira os dados da solicitação');
+   const bloqueio=await bloquearSemAcesso(id);if(bloqueio)return bloqueio;
    rows=await sql`SELECT str_servicos.wc42_criar(${id}::uuid,${b.id}::uuid,${b.profissional}::uuid,${b.servico}::uuid,${p.data}::date,${p.inicio}::time,${p.fim}::time,${endereco},${detalhes}) AS resultado`;
   }else{
    if(typeof b.acao!=='string'||!['aceitar','recusar','contrapropor','confirmar','cancelar'].includes(b.acao)||typeof b.revisao!=='number'||!Number.isSafeInteger(b.revisao)||b.revisao<1||b.revisao>=2147483647)return jsonError(400,'Ação ou revisão inválida');
